@@ -1,8 +1,17 @@
-# Wreckfest 2 VR
+<p align="center">
+  <img src="assets/icon.png" alt="Wreckfest 2 VR Icon" width="140" />
+</p>
 
-Native pure-Rust **OpenXR + Direct3D 12** VR mod and launcher for **Wreckfest 2** (Steam).
+<h1 align="center">Wreckfest 2 VR</h1>
 
-> **Download latest release:** [Releases](https://github.com/crafty-badger/Wreckfest2-VRMod/releases/latest)
+<p align="center">
+  Native pure-Rust <strong>OpenXR + Direct3D 12</strong> VR mod and launcher for <strong>Wreckfest 2</strong> (Steam).<br />
+  <a href="https://github.com/crafty-badger/Wreckfest2-VRMod/releases/latest"><strong>Download Latest Release</strong></a>
+</p>
+
+<p align="center">
+  <img src="assets/now.png" alt="Wreckfest 2 VR Launcher" width="760" />
+</p>
 
 ---
 
