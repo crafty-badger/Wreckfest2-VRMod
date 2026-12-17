@@ -1,0 +1,80 @@
+# Wreckfest 2 VR
+
+Native pure-Rust **OpenXR + Direct3D 12** VR mod and launcher for **Wreckfest 2** (Steam).
+
+> **Download latest release:** [Releases](https://github.com/crafty-badger/Wreckfest2-VRMod/releases/latest)
+
+---
+
+## Features
+
+- **6DOF Cockpit Stereo Rendering**: True per-eye stereoscopic projection (`wf2_stereo.dll`) with 1:1 HMD aspect ratio and full head-tracking inside the cockpit.
+- **True Depth Reprojection (ASW 2.0 / SSW)**: Captures Wreckfest 2's scene depth buffer per eye and submits `XR_KHR_composition_layer_depth` for smooth motion reprojection.
+- **Cockpit-Locked VR HUD**: Captures Wreckfest 2's HUD (`wf2_hud.dll`) into an offscreen surface and renders it on a scaled, cockpit-locked quad (won't stick to your face when looking around).
+- **Automatic 2D Menu Theater**: Cleanly switches to a comfortable virtual theater screen in menus and loading screens, then back to stereo in the cockpit.
+- **Image Clarity Pipeline**: Built-in FXAA 3.11 + center-weighted FidelityFX RCAS sharpening (`wf2-viewer.exe`), plus optional 3D Waypoint Beacons.
+- **Supported OpenXR Runtimes**: Virtual Desktop (**VDXR**), **Meta Quest Link / Air Link**, and **SteamVR / Steam Link**.
+
+---
+
+## Quick Start
+
+1. Download `Wreckfest2VR-v*-win64.zip` from the [Latest Release](https://github.com/crafty-badger/Wreckfest2-VRMod/releases/latest).
+2. Extract **all 4 binaries into the same folder** (for example `C:\Games\Wreckfest2VR\`):
+   - `Wreckfest2VR-Launcher.exe`
+   - `wf2-viewer.exe`
+   - `wf2_stereo.dll`
+   - `wf2_hud.dll`
+3. Start your VR headset runtime (Virtual Desktop VDXR, Quest Link, or SteamVR).
+4. Launch **Wreckfest 2** on Steam.
+5. Run **`Wreckfest2VR-Launcher.exe`** (with **Auto-start VR** enabled, it attaches automatically once the game window is ready).
+
+### Recommended In-Game Graphics Settings
+
+For the sharpest cockpit image and best frame pacing:
+- **Effects Quality**: `Off` (reduces heavy dust/smoke particle overdraw in VR)
+- **Motion Blur**: `Off`
+- **Vignetting**: `Off`
+- **DLSS / FSR / Anti-Aliasing**: `Off` (use the launcher's built-in FXAA + CAS sharpening instead)
+- **Shadows**: `Medium` (or higher depending on GPU headroom)
+
+---
+
+## Security, Checksums & Antivirus / VirusTotal FAQ
+
+### What each file does
+
+| File | Role |
+| :--- | :--- |
+| `Wreckfest2VR-Launcher.exe` | Desktop launcher UI (`eframe`/`egui`), settings manager (`%LOCALAPPDATA%\Wreckfest2VR\settings.ini`), Steam `Wreckfest2.exe` SHA-256 build verifier, and session supervisor. |
+| `wf2-viewer.exe` | Standalone OpenXR 1.0 + D3D12 VR compositor. Does **not** inject into or modify `Wreckfest2.exe`. |
+| `wf2_stereo.dll` | Injected into `Wreckfest2.exe` to hook D3D12 stereo scene rendering (`MainSceneRender`, `IDXGISwapChain::Present`) and share eye color/depth buffers via local IPC. |
+| `wf2_hud.dll` | Injected into `Wreckfest2.exe` to capture the HUD onto a transparent offscreen render target and project 3D player labels onto the cockpit HUD quad. |
+
+### Why 1–2 VirusTotal heuristic/ML engines may flag these files
+
+Every release is **compiled cleanly from scratch on GitHub Actions** (`windows-latest` runner), ships with `SHA256SUMS.txt`, and includes direct **VirusTotal scan links** in the release notes.
+
+Because the binaries are currently **unsigned** (no paid Authenticode code-signing certificate yet) and perform legitimate VR game-modding operations, 1–2 aggressive AI/heuristic engines sometimes trigger false positives while major engines (Microsoft Defender, Bitdefender, Kaspersky, ESET, etc.) report clean:
+
+- **`Wreckfest2VR-Launcher.exe`** *(e.g. Malwarebytes `Malware.Heuristic.*`, Trapmine `Suspicious.low.ml.score`)*: Calls standard Win32 process APIs (`OpenProcess`, `VirtualAllocEx`, `WriteProcessMemory`, `CreateRemoteThread` / `LoadLibrary`) to load `wf2_stereo.dll` and `wf2_hud.dll` into `Wreckfest2.exe` after verifying its SHA-256 hash, and starts `wf2-viewer.exe` with `CREATE_NO_WINDOW`. These are the same Windows APIs used by tools like ReShade, Special K, and UEVR.
+- **`wf2_stereo.dll` & `wf2_hud.dll`** *(e.g. Cynet `Malicious (score: 100)`)*: Cynet's ML scanner routinely flags newly built unsigned DLLs that call `VirtualProtect` to patch in-process D3D12 render hooks and open shared-memory / D3D12 NT handles. Neither DLL makes any network requests, registry modifications, or system changes.
+- **`wf2-viewer.exe`** *(e.g. SecureAge `Malicious`)*: SecureAge APEX frequently flags low-prevalence unsigned Rust binaries that use shared-memory IPC and dynamically load `openxr_loader.dll`.
+
+### Verifying your download
+
+Check that your downloaded `.zip` and binaries match the release's `SHA256SUMS.txt` using PowerShell:
+
+```powershell
+Get-FileHash .\Wreckfest2VR-*.zip -Algorithm SHA256
+Get-FileHash .\Wreckfest2VR-Launcher.exe, .\wf2-viewer.exe, .\wf2_stereo.dll, .\wf2_hud.dll -Algorithm SHA256
+```
+
+---
+
+## Troubleshooting & Bug Reports
+
+- If a **Steam update** changes `Wreckfest2.exe`, the launcher will display an **Unsupported build** banner and refuse to inject outdated offsets until updated.
+- Session logs and crash diagnostics are written automatically to:
+  `%LOCALAPPDATA%\Wreckfest2VR\reports\session-*\`
+- Please open an issue on the [Issues tab](https://github.com/crafty-badger/Wreckfest2-VRMod/issues) and attach `controller.txt`, `native-result.txt`, `hud-result.txt`, `viewer.txt`, and `viewer-error.txt` from your latest session folder.
