@@ -5,7 +5,7 @@
 <h1 align="center">Wreckfest 2 VR</h1>
 
 <p align="center">
-  Native pure-Rust <strong>OpenXR + Direct3D 12</strong> VR mod and launcher for <strong>Wreckfest 2</strong> (Steam).<br />
+  Pure-Rust <strong>OpenXR + Direct3D 12</strong> VR mod and launcher for <strong>Wreckfest 2</strong> (Steam).<br />
   <a href="https://github.com/crafty-badger/Wreckfest2-VRMod/releases/latest"><strong>Download Latest Release</strong></a>
 </p>
 
@@ -22,6 +22,8 @@
 - **Cockpit-Locked VR HUD**: Captures Wreckfest 2's HUD (`wf2_hud.dll`) into an offscreen surface and renders it on a scaled, cockpit-locked quad (won't stick to your face when looking around).
 - **Automatic 2D Menu Theater**: Cleanly switches to a comfortable virtual theater screen in menus and loading screens, then back to stereo in the cockpit.
 - **Image Clarity Pipeline**: Built-in FXAA 3.11 + center-weighted FidelityFX RCAS sharpening (`wf2-viewer.exe`), plus optional 3D Waypoint Beacons.
+- **Eye-Based VR Game Resolution Picker**: Choose an eye-shaped in-race VR resolution directly from the launcher (`Auto`, `1024×1088` up to `2560×2736`), automatically reverting back to your default game resolution in menus and on Stop VR.
+- **Live Hotkeys & Wheel Recenter**: Live `F6` HUD mode cycling (`All` / `HUD Only` / `Off`), configurable head-tracking toggle, live player nameplate scaling, and DirectInput wheel/gamepad recenter button binding.
 - **Supported OpenXR Runtimes**: Virtual Desktop (**VDXR**), **Meta Quest Link / Air Link**, and **SteamVR / Steam Link**.
 
 ---
@@ -44,7 +46,8 @@ For the sharpest cockpit image and best frame pacing:
 - **Effects Quality**: `Off` (reduces heavy dust/smoke particle overdraw in VR)
 - **Motion Blur**: `Off`
 - **Vignetting**: `Off`
-- **DLSS / FSR / Anti-Aliasing**: `Off` (use the launcher's built-in FXAA + CAS sharpening instead)
+- **DLSS**: Recommended (works in VR for higher FPS)
+- **Frame Generation**: `Off` (not supported in VR)
 - **Shadows**: `Medium` (or higher depending on GPU headroom)
 
 ---
