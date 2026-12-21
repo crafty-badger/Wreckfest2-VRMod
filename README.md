@@ -7,6 +7,8 @@
 <p align="center">
   Pure-Rust <strong>OpenXR + Direct3D 12</strong> VR mod and launcher for <strong>Wreckfest 2</strong> (Steam).<br />
   <a href="https://github.com/crafty-badger/Wreckfest2-VRMod/releases/latest"><strong>Download Latest Release</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://buymeacoffee.com/craftybadger"><strong>Buy Me a Coffee</strong></a>
 </p>
 
 <p align="center">
@@ -90,3 +92,11 @@ Get-FileHash .\Wreckfest2VR-Launcher.exe, .\wf2-viewer.exe, .\wf2_stereo.dll, .\
 - Session logs and crash diagnostics are written automatically to:
   `%LOCALAPPDATA%\Wreckfest2VR\reports\session-*\`
 - Please open an issue on the [Issues tab](https://github.com/crafty-badger/Wreckfest2-VRMod/issues) and attach `controller.txt`, `native-result.txt`, `hud-result.txt`, `viewer.txt`, and `viewer-error.txt` from your latest session folder.
+
+---
+
+## Support
+
+Wreckfest 2 VR is free to use. If you're enjoying racing in VR and want to support ongoing development and Steam-update maintenance, you can leave an optional tip here:
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/craftybadger)
