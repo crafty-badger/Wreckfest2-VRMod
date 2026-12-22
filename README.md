@@ -19,7 +19,8 @@
 
 ## Features
 
-- **6DOF Cockpit Stereo Rendering**: True per-eye stereoscopic projection (`wf2_stereo.dll`) with 1:1 HMD aspect ratio and full head-tracking inside the cockpit.
+- **True Stereo Single-Frame Dual-Eye Rendering**: Renders both eyes in one engine frame (`wf2_stereo.dll`) with shared shadows, locked auto-exposure, off-center asymmetric VR lens projection, and full 6DOF head-tracking inside the cockpit (live toggle to revert to AER).
+- **Per-Eye DLSS & FSR/XeSS Multi-Eye Safety**: Isolated per-eye DLSS temporal history with automatic cockpit suppression of desktop DLSS Frame Generation; single-context FSR and XeSS automatically isolate per-eye history to prevent cross-eye ghosting.
 - **True Depth Reprojection (ASW 2.0 / SSW)**: Captures Wreckfest 2's scene depth buffer per eye and submits `XR_KHR_composition_layer_depth` for smooth motion reprojection.
 - **Cockpit-Locked VR HUD**: Captures Wreckfest 2's HUD (`wf2_hud.dll`) into an offscreen surface and renders it on a scaled, cockpit-locked quad (won't stick to your face when looking around).
 - **Automatic 2D Menu Theater**: Cleanly switches to a comfortable virtual theater screen in menus and loading screens, then back to stereo in the cockpit.
