@@ -20,12 +20,12 @@
 ## Features
 
 - **True Stereo Single-Frame Dual-Eye Rendering**: Renders both eyes in one engine frame (`wf2_stereo.dll`) with shared shadows, locked auto-exposure, off-center asymmetric VR lens projection, and full 6DOF head-tracking inside the cockpit (live toggle to revert to AER).
-- **Per-Eye DLSS & FSR/XeSS Multi-Eye Safety**: Isolated per-eye DLSS temporal history with automatic cockpit suppression of desktop DLSS Frame Generation; single-context FSR and XeSS automatically isolate per-eye history to prevent cross-eye ghosting.
+- **Per-Eye DLSS & FSR/XeSS Multi-Eye Safety**: Isolated per-eye DLSS temporal history with automatic cockpit suppression of desktop DLSS Frame Generation; single-context FSR and XeSS automatically isolate per-eye history to prevent cross-eye ghosting. Includes a live zero-overhead upscaler status readout in the launcher.
 - **True Depth Reprojection (ASW 2.0 / SSW)**: Captures Wreckfest 2's scene depth buffer per eye and submits `XR_KHR_composition_layer_depth` for smooth motion reprojection.
 - **Cockpit-Locked VR HUD**: Captures Wreckfest 2's HUD (`wf2_hud.dll`) into an offscreen surface and renders it on a scaled, cockpit-locked quad (won't stick to your face when looking around).
 - **Automatic 2D Menu Theater**: Cleanly switches to a comfortable virtual theater screen in menus and loading screens, then back to stereo in the cockpit.
 - **Image Clarity Pipeline**: Built-in FXAA 3.11 + center-weighted FidelityFX RCAS sharpening (`wf2-viewer.exe`), plus optional 3D Waypoint Beacons.
-- **Eye-Based VR Game Resolution Picker**: Choose an eye-shaped in-race VR resolution directly from the launcher (`Auto`, `1024×1088` up to `2560×2736`), automatically reverting back to your default game resolution in menus and on Stop VR.
+- **Eye-Based VR Game Resolution Picker**: Choose an eye-shaped in-race VR resolution directly from the launcher (`Auto`, `1024×1088` up to `3840×3552`, including Pimax Dream Air, Dream Air SE, and Quest 3 Godlike), automatically reverting back to your default game resolution in menus and on Stop VR.
 - **Live Hotkeys & Wheel Recenter**: Live `F6` HUD mode cycling (`All` / `HUD Only` / `Off`), configurable head-tracking toggle, live player nameplate scaling, and DirectInput wheel/gamepad recenter button binding.
 - **Supported OpenXR Runtimes**: Virtual Desktop (**VDXR**), **Meta Quest Link / Air Link**, and **SteamVR / Steam Link**.
 
